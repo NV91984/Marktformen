@@ -2,11 +2,11 @@
 <html lang="de"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernkarten: Marktformen im Gesundheitswesen</title>
+<title>Marktformen im Gesundheitswesen: Übersicht, Lernkarten und Quiz</title>
 <style>
   body{font-family:Arial,Helvetica,sans-serif;background:#f2f5f9;margin:0;padding:20px;color:#1d2b3a}
   h1{text-align:center;margin:0 0 6px}
-  h2{max-width:1200px;margin:24px auto 10px}
+  h2{max-width:1200px;margin:28px auto 10px}
   p.sub{text-align:center;margin:0 0 16px;color:#52606d}
   .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
   button{background:#0b6fa4;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:14px;cursor:pointer}
@@ -34,8 +34,22 @@
   .back b.l{color:#0b6fa4}
   .back.reg b.l{color:#2e8b57}
   .back ul{margin:4px 0 8px;padding-left:18px}
+  /* Quiz */
+  .quiz{max-width:760px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:22px}
+  .progress{height:8px;background:#dde5ec;border-radius:4px;overflow:hidden;margin-bottom:14px}
+  .progress div{height:100%;background:#0b6fa4;width:0;transition:width .3s}
+  .qinfo{font-size:13px;color:#52606d;margin-bottom:6px}
+  .qtext{font-size:19px;font-weight:bold;margin-bottom:14px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;color:#1d2b3a;border:2px solid #c5d3de;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+  .opt:hover:not(:disabled){border-color:#0b6fa4;background:#f0f8fd}
+  .opt.right{border-color:#2e8b57;background:#e3f4ea}
+  .opt.wrong{border-color:#c0392b;background:#fbe7e4}
+  .opt:disabled{cursor:default}
+  .fb{margin:10px 0;padding:10px;border-radius:8px;background:#f2f5f9;font-size:14px;display:none}
+  .result{text-align:center}
+  .result .score{font-size:42px;font-weight:bold;color:#0b6fa4}
   @media print{
-    body{background:#fff}.bar,.hint{display:none}
+    body{background:#fff}.bar,.hint,.quizsection{display:none}
     .card{height:auto;perspective:none;break-inside:avoid}
     .inner{transform:none!important;display:block;transform-style:flat}
     .side{position:static;transform:none!important;backface-visibility:visible;margin-bottom:6px;box-shadow:none;border:1px solid #999}
@@ -46,7 +60,7 @@
 </head>
 <body>
 <h1>Marktformen im Gesundheitswesen</h1>
-<p class="sub">Übersicht mit Beispielen und Lernkarten</p>
+<p class="sub">Übersicht mit Beispielen, Lernkarten und Quiz</p>
 
 <h2>Übersicht mit Beispielen</h2>
 <div class="tablewrap">
@@ -54,13 +68,13 @@
   <thead><tr><th>Marktform</th><th>Anbieter / Nachfrager</th><th>Merkmale</th><th>Beispiele aus dem Gesundheitswesen</th></tr></thead>
   <tbody>
     <tr><td>Polypol</td><td>viele / viele</td><td>Kaum Preiseinfluss, hoher Wettbewerb</td>
-      <td><ul><li>Apotheken mit rezeptfreien Arzneimitteln (OTC) und Kosmetik</li><li>Physiotherapiepraxen mit Selbstzahlerleistungen in der Großstadt</li><li>Hersteller von Hygieneartikeln (Handschuhe, Desinfektionsmittel)</li></ul></td></tr>
+      <td><ul><li>Apotheken mit rezeptfreien Arzneimitteln (OTC) und Kosmetik</li><li>Physiotherapiepraxen mit Selbstzahlerleistungen in der Großstadt</li><li>Sanitätshäuser mit frei verkäuflichen Hilfsmitteln, z. B. Bandagen, Kompressionsstrümpfe</li><li>Ambulante Pflegedienste in der Großstadt bei Zusatzleistungen für Selbstzahlende</li><li>Hersteller von Hygieneartikeln (Handschuhe, Desinfektionsmittel)</li></ul></td></tr>
     <tr><td>Angebotsoligopol</td><td>wenige / viele</td><td>Anbieter beeinflussen sich gegenseitig, Preisführerschaft, Marktzutrittsbarrieren</td>
       <td><ul><li>Pharmagroßhandel</li><li>Hersteller von CT- und MRT-Geräten</li><li>Private Klinikketten in einer Region</li></ul></td></tr>
     <tr><td>Angebotsmonopol</td><td>einer / viele</td><td>Anbieter bestimmt Preis oder Menge, Missbrauchsrisiko, Kartellrecht</td>
-      <td><ul><li>Patentgeschütztes Arzneimittel ohne Alternative</li><li>Einziges Krankenhaus in einer ländlichen Region</li><li>Einzige Apotheke in einem abgelegenen Ort</li></ul></td></tr>
+      <td><ul><li>Patentgeschütztes Arzneimittel ohne Alternative</li><li>Einziges Krankenhaus in einer ländlichen Region</li><li>Einzige Apotheke in einem abgelegenen Ort</li><li>Einziger Pflegedienst in einem Dorf</li></ul></td></tr>
     <tr><td>Nachfrageoligopol</td><td>viele / wenige</td><td>Große Einkaufsmacht, Preisdruck auf Anbieter</td>
-      <td><ul><li>Gesetzliche Krankenkassen mit Rabattverträgen für Arzneimittel</li><li>Einkaufsgemeinschaften großer Klinikverbünde</li></ul></td></tr>
+      <td><ul><li>Gesetzliche Krankenkassen mit Rabattverträgen für Arzneimittel</li><li>Einkaufsgemeinschaften großer Klinikverbünde</li><li>Krankenkassen als Einkäufer von Hilfsmitteln bei vielen Sanitätshäusern</li></ul></td></tr>
     <tr><td>Nachfragemonopol</td><td>viele / einer</td><td>Der einzige Nachfrager hat die Preismacht</td>
       <td><ul><li>Zentrale Impfstoffbeschaffung durch Bund oder EU in der Pandemie</li></ul></td></tr>
     <tr><td>Bilaterales Monopol / Oligopol</td><td>einer oder wenige / einer oder wenige</td><td>Preis wird verhandelt</td>
@@ -80,12 +94,18 @@
 <p class="sub">Karte anklicken, um sie umzudrehen.</p>
 <div class="grid" id="grid"></div>
 
+<div class="quizsection">
+<h2>Quiz</h2>
+<p class="sub">Teste dein Wissen: Wähle jeweils die richtige Antwort.</p>
+<div class="quiz" id="quiz"></div>
+</div>
+
 <script>
 const cards=[
 {t:"markt",q:"Was ist ein Polypol?",
  d:"Viele Anbieter und viele Nachfrager.",
  m:["Einzelne Anbieter haben kaum Einfluss auf den Preis","Hoher Wettbewerb, Preis entsteht über Angebot und Nachfrage"],
- b:"Apotheken verkaufen rezeptfreie Arzneimittel (OTC) und Kosmetik; Physiotherapiepraxen mit Selbstzahlerleistungen in der Großstadt."},
+ b:"Apotheken verkaufen rezeptfreie Arzneimittel (OTC) und Kosmetik; Physiotherapiepraxen mit Selbstzahlerleistungen; Sanitätshäuser mit frei verkäuflichen Hilfsmitteln."},
 {t:"markt",q:"Was ist ein Angebotsoligopol?",
  d:"Wenige Anbieter und viele Nachfrager.",
  m:["Anbieter beobachten und beeinflussen einander","Preisführerschaft und Markteintrittsbarrieren möglich"],
@@ -93,7 +113,7 @@ const cards=[
 {t:"markt",q:"Was ist ein Angebotsmonopol?",
  d:"Ein Anbieter und viele Nachfrager.",
  m:["Anbieter bestimmt Preis oder Menge weitgehend selbst","Missbrauchsrisiko, deshalb Kartellrecht und Regulierung"],
- b:"Patentgeschütztes Arzneimittel ohne Alternative; einziges Krankenhaus oder einzige Apotheke in einer ländlichen Region."},
+ b:"Patentgeschütztes Arzneimittel ohne Alternative; einziges Krankenhaus, einzige Apotheke oder einziger Pflegedienst in einer ländlichen Region."},
 {t:"markt",q:"Was ist ein Nachfrageoligopol?",
  d:"Viele Anbieter und wenige Nachfrager.",
  m:["Nachfrager haben große Einkaufsmacht","Sie können Preise und Konditionen drücken"],
@@ -139,7 +159,6 @@ function render(list){
     const reg=c.t==='reg'?' reg':'';
     const el=document.createElement('div');
     el.className='card';
-    el.dataset.t=c.t;
     el.innerHTML=`<div class="inner">
       <div class="side front${reg}"><div class="tag">${c.t==='reg'?'Besonderheit':'Marktform'}</div><div class="q">${c.q}</div><div class="hint">Zum Umdrehen klicken</div></div>
       <div class="side back${reg}"><p><b class="l">Definition:</b> ${c.d}</p>
@@ -150,6 +169,7 @@ function render(list){
   });
 }
 function current(){return cards.filter(c=>filter==='alle'||c.t===filter);}
+function shuffled(a){const l=a.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}return l;}
 render(current());
 document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{
   filter=b.dataset.f;
@@ -157,16 +177,78 @@ document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{
   b.classList.add('active');b.classList.remove('sec');
   render(current());
 });
-document.getElementById('shuffle').onclick=()=>{
-  const l=current().slice();
-  for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}
-  render(l);
-};
+document.getElementById('shuffle').onclick=()=>render(shuffled(current()));
 document.getElementById('flipall').onclick=()=>{
   const cs=[...document.querySelectorAll('.card')];
   const any=cs.some(c=>!c.classList.contains('flipped'));
   cs.forEach(c=>c.classList.toggle('flipped',any));
 };
+
+/* ---------- Quiz ---------- */
+const M=["Polypol","Angebotsoligopol","Angebotsmonopol","Nachfrageoligopol","Nachfragemonopol","Bilaterales Monopol/Oligopol"];
+const quizData=[
+{q:"Ein Dorf hat nur eine einzige Apotheke. Welche Marktform liegt vor?",o:[M[2],M[0],M[1],M[3]],a:0,e:"Ein Anbieter, viele Nachfrager: Angebotsmonopol."},
+{q:"Viele Apotheken verkaufen rezeptfreie Arzneimittel an viele Kundinnen und Kunden. Welche Marktform ist das?",o:[M[0],M[2],M[4],M[5]],a:0,e:"Viele Anbieter und viele Nachfrager: Polypol."},
+{q:"Wenige große Konzerne stellen CT- und MRT-Geräte für viele Kliniken her. Welche Marktform ist das?",o:[M[1],M[0],M[3],M[4]],a:0,e:"Wenige Anbieter, viele Nachfrager: Angebotsoligopol."},
+{q:"Gesetzliche Krankenkassen schließen Rabattverträge mit vielen Arzneimittelherstellern. Welche Marktform liegt auf der Nachfrageseite vor?",o:[M[3],M[1],M[0],M[2]],a:0,e:"Wenige große Nachfrager und viele Anbieter: Nachfrageoligopol."},
+{q:"Der Bund beschafft in einer Pandemie zentral Impfstoffe bei vielen Herstellern. Welche Marktform passt am besten?",o:[M[4],M[2],M[0],M[1]],a:0,e:"Ein Nachfrager, viele Anbieter: Nachfragemonopol."},
+{q:"Der GKV-Spitzenverband verhandelt mit einem Hersteller den Erstattungsbetrag für ein neues Arzneimittel. Welche Marktform ist das?",o:[M[5],M[0],M[3],M[1]],a:0,e:"Auf beiden Seiten nur ein oder wenige Beteiligte, Preis wird verhandelt: bilaterales Monopol bzw. Oligopol (AMNOG)."},
+{q:"Ein Pharmaunternehmen verkauft ein patentgeschütztes Medikament ohne Alternative. Welche Marktform liegt vor?",o:[M[2],M[1],M[0],M[4]],a:0,e:"Durch das Patent gibt es nur einen Anbieter: Angebotsmonopol."},
+{q:"In einer Großstadt gibt es sehr viele Sanitätshäuser, die Bandagen an Selbstzahlende verkaufen. Welche Marktform passt?",o:[M[0],M[2],M[1],M[5]],a:0,e:"Viele Anbieter, viele Nachfrager: Polypol."},
+{q:"Was bedeutet die Vorsilbe „Oligo“?",o:["wenige","viele","einer","keiner"],a:0,e:"Poly = viele, Oligo = wenige, Mono = einer."},
+{q:"Was beschreibt die Informationsasymmetrie im Gesundheitswesen?",o:["Anbieter wissen mehr als Patientinnen und Patienten","Alle Beteiligten sind gleich gut informiert","Krankenkassen kennen alle Preise nicht","Patientinnen und Patienten wissen mehr als Ärztinnen und Ärzte"],a:0,e:"Leistungserbringer haben einen Wissensvorsprung, deshalb ist die Nachfrage nicht ganz frei."},
+{q:"Wer bezahlt im Dreiecksverhältnis die Leistung meist?",o:["Die Krankenkasse als Kostenträger","Die Patientin oder der Patient direkt","Das Bundeskartellamt","Die Apotheke"],a:0,e:"Der Kostenträger zahlt, die Patientin oder der Patient erhält die Leistung."},
+{q:"Welche Behörde prüft zum Beispiel Fusionen von Klinikträgern?",o:["Das Bundeskartellamt","Das Finanzamt","Die Krankenkasse","Das Gesundheitsamt"],a:0,e:"Das Bundeskartellamt schützt den Wettbewerb vor zu großer Marktmacht."}
+];
+const quizEl=document.getElementById('quiz');
+let qs,idx,score,answered;
+function startQuiz(){
+  qs=shuffled(quizData).map(x=>{
+    const correct=x.o[x.a];
+    return {q:x.q,o:shuffled(x.o),c:correct,e:x.e};
+  });
+  idx=0;score=0;showQ();
+}
+function showQ(){
+  if(idx>=qs.length){return showResult();}
+  answered=false;
+  const x=qs[idx];
+  quizEl.innerHTML=`<div class="progress"><div style="width:${idx/qs.length*100}%"></div></div>
+  <div class="qinfo">Frage ${idx+1} von ${qs.length} | Punkte: ${score}</div>
+  <div class="qtext">${x.q}</div>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button id="next" style="display:none">${idx===qs.length-1?'Ergebnis anzeigen':'Weiter'}</button>`;
+  const opts=document.getElementById('opts');
+  x.o.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=t;
+    b.onclick=()=>{
+      if(answered)return;answered=true;
+      const ok=t===x.c;if(ok)score++;
+      [...opts.children].forEach(ob=>{
+        ob.disabled=true;
+        if(ob.textContent===x.c)ob.classList.add('right');
+      });
+      if(!ok)b.classList.add('wrong');
+      const fb=document.getElementById('fb');
+      fb.style.display='block';
+      fb.innerHTML=(ok?'<b>Richtig!</b> ':'<b>Leider falsch.</b> Richtig ist: '+x.c+'. ')+x.e;
+      document.getElementById('next').style.display='inline-block';
+    };
+    opts.appendChild(b);
+  });
+  document.getElementById('next').onclick=()=>{idx++;showQ();};
+}
+function showResult(){
+  const p=Math.round(score/qs.length*100);
+  const msg=p>=90?'Sehr gut! Du kennst die Marktformen sicher.':p>=60?'Gut gemacht! Wiederhole noch einmal die Lernkarten zu den Fehlern.':'Schau dir die Übersicht und die Lernkarten nochmals an und versuche es erneut.';
+  quizEl.innerHTML=`<div class="result"><div class="progress"><div style="width:100%"></div></div>
+  <div class="score">${score} / ${qs.length}</div><p>${p} % richtig</p><p>${msg}</p>
+  <button id="again">Quiz neu starten</button></div>`;
+  document.getElementById('again').onclick=startQuiz;
+}
+startQuiz();
 </script>
 
 </body></html>
